@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn — HolOS</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../index.html">
+        <img src="../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <ul class="nav__links">
+        <li><a href="learn.html" aria-current="page">Learn</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li>
+          <a class="btn btn--ghost" href="https://github.com/YOUR_USERNAME/holos" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </header>
+    <header class="page-hero">
+      <p class="section__label">Syllabus</p>
+      <h1>Rust + HolOS in parallel</h1>
+      <p class="section__lead">Don’t wait to “finish Rust.” Let the kernel pull the next concept.</p>
+    </header>
+    <article class="prose">
+      <h2>Suggested split</h2>
+      <ul>
+        <li>~30% Rust Book / tiny host programs</li>
+        <li>~70% HolOS kernel or site work</li>
+      </ul>
+      <h2>Map</h2>
+      <ul>
+        <li><strong>Week 1</strong> — ownership, freestanding binary, panic</li>
+        <li><strong>Week 2</strong> — modules, VGA/serial hello</li>
+        <li><strong>Month 2</strong> — unsafe, interrupts, timer</li>
+        <li><strong>Month 3</strong> — allocators, paging, heap</li>
+        <li><strong>Month 4+</strong> — scheduler, syscalls, optional holo UI</li>
+      </ul>
+      <h2>Host practice</h2>
+      <p>
+        Build a bitmap freelist, a ring buffer, or a fake memory-map parser on the host first — then port
+        into <code>no_std</code>.
+      </p>
+      <h2>References</h2>
+      <ul>
+        <li><a href="https://os.phil-opp.com/" rel="noopener">Writing an OS in Rust</a></li>
+        <li><a href="https://wiki.osdev.org/" rel="noopener">OSDev Wiki</a></li>
+        <li><a href="https://doc.rust-lang.org/book/" rel="noopener">The Rust Book</a></li>
+        <li>Repo file <code>LEARNING.md</code></li>
+      </ul>
+    </article>
+    <footer class="footer">
+      <span>HolOS — see through the machine</span>
+      <a href="../index.html">Home</a>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

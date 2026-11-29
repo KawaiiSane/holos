@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Architecture — HolOS</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../index.html">
+        <img src="../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <ul class="nav__links">
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="architecture.html" aria-current="page">Architecture</a></li>
+        <li>
+          <a class="btn btn--ghost" href="https://github.com/YOUR_USERNAME/holos" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </header>
+    <header class="page-hero">
+      <p class="section__label">Design</p>
+      <h1>Architecture sketch</h1>
+      <p class="section__lead">x86_64 educational kernel. Docs track the code — update both when reality changes.</p>
+    </header>
+    <article class="prose">
+      <h2>Boot flow</h2>
+      <div class="glass arch-flow">
+        <span class="node">Firmware</span>
+        <span class="arrow">→</span>
+        <span class="node">Bootloader</span>
+        <span class="arrow">→</span>
+        <span class="node">holos_kernel::_start</span>
+        <span class="arrow">→</span>
+        <span class="node">Early console</span>
+        <span class="arrow">→</span>
+        <span class="node">IRQ / MM / sched</span>
+      </div>
+      <h2>Principles</h2>
+      <ul>
+        <li>Vertical slices with a QEMU demo each phase</li>
+        <li>Safe wrappers over unsafe MMIO and assembly</li>
+        <li>Phil Opp–compatible teaching path, HolOS branding</li>
+      </ul>
+      <h2>Early console</h2>
+      <p>
+        Phase 0/1 use the VGA text buffer at <code>0xb8000</code> (see <code>kernel/src/vga.rs</code>).
+        Serial comes next for nicer logging.
+      </p>
+      <h2>Phase 7 stretch</h2>
+      <p>
+        Linear framebuffer compositor with frosted-panel aesthetics matching this site. Labeled
+        experimental — not required for HolOS to be useful.
+      </p>
+      <p>Also see repo <code>docs/architecture.md</code> and <code>docs/memory-map.md</code>.</p>
+    </article>
+    <footer class="footer">
+      <span>HolOS — see through the machine</span>
+      <a href="../index.html">Home</a>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

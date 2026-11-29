@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Roadmap — HolOS</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../index.html">
+        <img src="../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <ul class="nav__links">
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li>
+          <a class="btn btn--ghost" href="https://github.com/YOUR_USERNAME/holos" rel="noopener">GitHub</a>
+        </li>
+      </ul>
+    </header>
+    <header class="page-hero">
+      <p class="section__label">Long-term</p>
+      <h1>Roadmap phases</h1>
+      <p class="section__lead">From glass site to freestanding hello — then interrupts, memory, tasks, syscalls, and a stretch holo desktop.</p>
+    </header>
+    <div class="section" style="padding-top: 0">
+      <ol class="phase-list">
+        <li class="glass reveal">
+          <span class="num">00</span>
+          <div>
+            <strong>Brand, repo, site, CI</strong>
+            <span>Glass site opens locally; kernel stub builds. Rust: rustup, ownership.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">01</span>
+          <div>
+            <strong>Freestanding boot</strong>
+            <span>QEMU shows HolOS banner. Rust: no_std, panic, modules.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">02</span>
+          <div>
+            <strong>Interrupts</strong>
+            <span>Timer tick + handled page fault. Rust: unsafe, statics, locks.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">03</span>
+          <div>
+            <strong>Memory</strong>
+            <span>PMM, paging, heap — Box/Vec in kernel.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">04</span>
+          <div>
+            <strong>Tasks</strong>
+            <span>Two tasks alternate on the scheduler.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">05</span>
+          <div>
+            <strong>Userspace + syscalls</strong>
+            <span>Tiny init prints via syscall.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">06</span>
+          <div>
+            <strong>Open-source polish</strong>
+            <span>v0.1 release notes, contributor path.</span>
+          </div>
+        </li>
+        <li class="glass reveal">
+          <span class="num">07+</span>
+          <div>
+            <strong>Holo desktop (stretch)</strong>
+            <span>Framebuffer frosted panels inspired by this site — experimental.</span>
+          </div>
+        </li>
+      </ol>
+      <p class="section__lead" style="margin-top: 2rem">
+        Details live in repo <code>ROADMAP.md</code>. Out of scope early: networking, full FS, SMP, real-metal installers.
+      </p>
+    </div>
+    <footer class="footer">
+      <span>HolOS — MIT</span>
+      <a href="../index.html">Home</a>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

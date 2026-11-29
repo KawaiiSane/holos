@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="HolOS">
+  <defs>
+    <linearGradient id="foil" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="45%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#f0abfc"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="#05060a"/>
+  <rect x="14" y="14" width="92" height="92" rx="22" fill="url(#glass)" stroke="url(#foil)" stroke-width="2"/>
+  <path d="M36 78 V42 h12 l18 28 18-28 h12 v36 h-12 V58 L66 82h-12L36 58 v20z" fill="url(#foil)" opacity="0.95"/>
+  <circle cx="84" cy="36" r="4" fill="#67e8f9" opacity="0.9"/>
+</svg>

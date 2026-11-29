@@ -1,0 +1,36 @@
+(() => {
+  const orb = document.querySelector(".hero__orb");
+  if (orb) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce) {
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 24;
+          const y = (e.clientY / window.innerHeight - 0.5) * 18;
+          orb.style.setProperty("--parallax-x", `${x}px`);
+          orb.style.setProperty("--parallax-y", `${y}px`);
+        },
+        { passive: true }
+      );
+    }
+  }
+
+  const reveals = document.querySelectorAll(".reveal");
+  if (reveals.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    );
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("is-visible"));
+  }
+})();

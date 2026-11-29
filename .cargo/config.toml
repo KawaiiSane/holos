@@ -1,0 +1,9 @@
+[build]
+target = "x86_64-unknown-none"
+
+# Phase 1: after `cargo install bootimage` and bootloader wiring, uncomment:
+# [target.x86_64-unknown-none]
+# runner = "bootimage runner"
+
+[alias]
+kbuild = "build -p holos_kernel"
