@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Phase curriculum — HolOS Course</title>
+    <meta name="description" content="The long-term HolOS roadmap as a course outline — what to build next and why." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../index.html">
+        <img src="../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
+      <ul class="nav__links">
+        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+      </ul>
+    </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
+    <div class="course-shell">
+      <aside class="course-side glass" id="course-side">
+        <p class="course-side__title">Course</p>
+        <nav>
+          <a href="../course/index.html">Overview</a>
+          <div class="group">Setup</div>
+          <a href="../course/setup/01-rust.html">Install Rust</a>
+          <a href="../course/setup/02-qemu.html">QEMU &amp; bootimage</a>
+          <a href="../course/setup/03-clone-run.html">Clone &amp; first boot</a>
+          <a href="../course/setup/04-layout.html">Project layout</a>
+          <div class="group">Kernel basics</div>
+          <a href="../course/basics/01-what-is-kernel.html">What is a kernel?</a>
+          <a href="../course/basics/02-boot.html">Boot process</a>
+          <a href="../course/basics/03-no-std.html">no_std Rust</a>
+          <a href="../course/basics/04-vga.html">VGA console</a>
+          <a href="../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <div class="group">Learn in parallel</div>
+          <a href="../course/rust-parallel.html">Rust + HolOS path</a>
+          <a href="../course/phases.html" aria-current="page">Phase curriculum</a>
+        </nav>
+      </aside>
+      <article class="lesson">
+        <div class="lesson__meta"><span class="chip ">Module D</span></div>
+        <h1>Phase curriculum</h1>
+        <p class="lede">The long-term HolOS roadmap as a course outline — what to build next and why.</p>
+
+        <p class="lede" style="margin-top:-0.5rem">Each phase is a vertical slice with a demo. Checkmarks mean HolOS already shipped that milestone in the public repo.</p>
+        <ol class="phase-list">
+          <li class="glass"><span class="num">00 ✓</span><div><strong>Brand &amp; site</strong><span>Course site + open-source scaffold</span></div></li>
+          <li class="glass"><span class="num">01 ✓</span><div><strong>Boot &amp; hello</strong><span>QEMU shows HolOS online</span></div></li>
+          <li class="glass"><span class="num">02</span><div><strong>Interrupts</strong><span>IDT, timer tick, page fault handler — next</span></div></li>
+          <li class="glass"><span class="num">03</span><div><strong>Memory</strong><span>Frames, paging, kernel heap</span></div></li>
+          <li class="glass"><span class="num">04</span><div><strong>Tasks</strong><span>Context switch + scheduler</span></div></li>
+          <li class="glass"><span class="num">05</span><div><strong>Syscalls</strong><span>Tiny userspace init</span></div></li>
+          <li class="glass"><span class="num">06</span><div><strong>Polish</strong><span>v0.1 docs and contributor path</span></div></li>
+          <li class="glass"><span class="num">07+</span><div><strong>Holo desktop</strong><span>Framebuffer frosted UI (stretch)</span></div></li>
+        </ol>
+        <p style="margin-top:1.25rem"><a class="btn btn--ghost" href="../docs/roadmap.html">Detailed roadmap notes</a></p>
+
+        <div class="lesson-nav">
+          <a href="../course/rust-parallel.html"><span>Previous</span><strong>Rust in parallel</strong></a>
+          
+        </div>
+      </article>
+    </div>
+    <footer class="footer">
+      <span>HolOS Course — build your own OS · learn Rust in parallel</span>
+      <a href="https://os.phil-opp.com/" rel="noopener">Inspired by Phil Opp</a>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

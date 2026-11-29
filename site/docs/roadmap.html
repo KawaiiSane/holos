@@ -21,10 +21,12 @@
         <img src="../assets/logo.svg" width="32" height="32" alt="" />
         HolOS
       </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="learn.html">Learn</a></li>
+        <li><a href="../course/index.html">Course</a></li>
+        <li><a href="../course/setup/index.html">Setup</a></li>
+        <li><a href="../course/basics/index.html">Basics</a></li>
         <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
-        <li><a href="architecture.html">Architecture</a></li>
         <li>
           <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
@@ -32,37 +34,40 @@
     </header>
     <header class="page-hero">
       <p class="section__label">Long-term</p>
-      <h1>Roadmap phases</h1>
-      <p class="section__lead">From glass site to freestanding hello — then interrupts, memory, tasks, syscalls, and a stretch holo desktop.</p>
+      <h1>Project roadmap</h1>
+      <p class="section__lead">
+        Engineering milestones for the HolOS kernel. For lessons, use the
+        <a href="../course/phases.html">phase curriculum</a>.
+      </p>
     </header>
     <div class="section" style="padding-top: 0">
       <ol class="phase-list">
         <li class="glass reveal">
           <span class="num">00 ✓</span>
           <div>
-            <strong>Brand, repo, site, CI</strong>
-            <span>Done — glass site live; freestanding crate. Rust: rustup, ownership.</span>
+            <strong>Brand, repo, course site, CI</strong>
+            <span>Glass course site live; freestanding crate.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">01 ✓</span>
           <div>
             <strong>Freestanding boot</strong>
-            <span>Done — QEMU shows HolOS online via cargo run. Rust: no_std, panic, modules.</span>
+            <span>QEMU shows HolOS online via cargo run.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">02</span>
           <div>
             <strong>Interrupts (next)</strong>
-            <span>Timer tick + handled page fault. Rust: unsafe, statics, locks.</span>
+            <span>Timer tick + handled page fault.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">03</span>
           <div>
             <strong>Memory</strong>
-            <span>PMM, paging, heap — Box/Vec in kernel.</span>
+            <span>PMM, paging, heap.</span>
           </div>
         </li>
         <li class="glass reveal">
@@ -90,12 +95,12 @@
           <span class="num">07+</span>
           <div>
             <strong>Holo desktop (stretch)</strong>
-            <span>Framebuffer frosted panels inspired by this site — experimental.</span>
+            <span>Framebuffer frosted panels — experimental.</span>
           </div>
         </li>
       </ol>
-      <p class="section__lead" style="margin-top: 2rem">
-        Details live in repo <code>ROADMAP.md</code>. Out of scope early: networking, full FS, SMP, real-metal installers.
+      <p style="margin-top: 1.5rem">
+        <a class="btn btn--primary" href="../course/index.html">Back to course</a>
       </p>
     </div>
     <footer class="footer">

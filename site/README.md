@@ -1,8 +1,16 @@
-# HolOS site
+# HolOS site — course + docs
 
-Static glassmorphic holographic landing + docs. No build step.
+Static glassmorphic site. The main experience is the **Build your own OS** course under `course/`.
 
 Live: https://kawaiisane.github.io/holos/
+
+## Structure
+
+| Path | Purpose |
+|------|---------|
+| `index.html` | Friendly course hub |
+| `course/` | Full curriculum (Setup, Basics, Rust parallel, Phases) |
+| `docs/` | Roadmap + architecture (links into course) |
 
 ## Local preview
 
@@ -10,9 +18,4 @@ Live: https://kawaiisane.github.io/holos/
 python3 -m http.server 8080 --directory site
 ```
 
-Open http://localhost:8080
-
-## GitHub Pages
-
-Deploy from the `site/` folder on `main`, or use the `pages` job in
-`.github/workflows/ci.yml` (GitHub Actions source).
+Open http://localhost:8080 — start at **Start the course**.

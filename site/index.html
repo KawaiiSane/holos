@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>HolOS — see through the machine</title>
+    <title>HolOS — build your own OS course</title>
     <meta
       name="description"
-      content="HolOS is an educational open-source Rust OS kernel. Learn kernels from scratch with a glassmorphic holographic docs site."
+      content="HolOS is a beginner-friendly course to build a Rust OS kernel from scratch while learning Rust in parallel."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -26,160 +26,115 @@
         <img src="assets/logo.svg" width="32" height="32" alt="" />
         HolOS
       </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="#kernel">Kernel</a></li>
-        <li><a href="docs/learn.html">Learn</a></li>
+        <li><a href="course/index.html">Course</a></li>
+        <li><a href="course/setup/index.html">Setup</a></li>
+        <li><a href="course/basics/index.html">Basics</a></li>
         <li><a href="docs/roadmap.html">Roadmap</a></li>
-        <li><a href="docs/architecture.html">Architecture</a></li>
         <li>
-          <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener"
-            >GitHub</a
-          >
+          <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
       </ul>
     </header>
 
     <main>
-      <section class="hero">
+      <section class="hero hero--compact">
         <div class="hero__visual" aria-hidden="true">
           <div class="hero__orb"></div>
           <div class="hero__foil"></div>
         </div>
         <div class="hero__content">
           <h1 class="hero__brand">HolOS</h1>
-          <p class="hero__tag">See through the machine — an educational Rust kernel, built in the open.</p>
+          <p class="hero__tag">
+            Build your own OS from scratch — a friendly Rust kernel course. Learn concepts and Rust in
+            parallel.
+          </p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="https://github.com/KawaiiSane/holos" rel="noopener"
-              >View on GitHub</a
-            >
-            <a class="btn btn--ghost" href="#build">Build locally</a>
+            <a class="btn btn--primary" href="course/index.html">Start the course</a>
+            <a class="btn btn--ghost" href="course/setup/03-clone-run.html">Boot HolOS now</a>
           </div>
         </div>
       </section>
 
-      <section class="section reveal" id="kernel">
-        <p class="section__label">What is a kernel</p>
-        <h2 class="section__title">The thin layer between metal and programs</h2>
+      <section class="section reveal">
+        <p class="section__label">How it works</p>
+        <h2 class="section__title">Course first, code second</h2>
         <p class="section__lead">
-          A kernel boots after firmware, talks to the CPU and memory, and offers services to everything
-          else. HolOS teaches that path — not GPU kernels, not a Linux fork — a clear hobby OS you can
-          read.
+          HolOS is an open-source educational kernel with a full learning path on this site — not just a
+          README dump.
         </p>
         <div class="panel-grid panel-grid--3">
-          <article class="glass panel">
-            <h3>Boot</h3>
-            <p>From firmware into long mode, then your Rust `_start`.</p>
-          </article>
-          <article class="glass panel">
-            <h3>Control</h3>
-            <p>Interrupts, timers, and safe wrappers over unsafe hardware.</p>
-          </article>
-          <article class="glass panel">
-            <h3>Serve</h3>
-            <p>Memory, tasks, and eventually syscalls for tiny userspace.</p>
-          </article>
+          <a class="glass track-card" href="course/setup/index.html">
+            <p class="eyebrow">01 Setup</p>
+            <h3>Get tools working</h3>
+            <p>Rust nightly, QEMU, bootimage, clone, first <code>cargo run</code>.</p>
+          </a>
+          <a class="glass track-card" href="course/basics/index.html">
+            <p class="eyebrow">02 Basics</p>
+            <h3>Understand the kernel</h3>
+            <p>What a kernel is, boot, no_std, VGA — with HolOS as the example.</p>
+          </a>
+          <a class="glass track-card" href="course/rust-parallel.html">
+            <p class="eyebrow">03 Parallel Rust</p>
+            <h3>Learn the language too</h3>
+            <p>Ownership → unsafe → allocators mapped to each OS phase.</p>
+          </a>
         </div>
       </section>
 
-      <section class="section reveal" id="learn">
-        <p class="section__label">Learning path</p>
-        <h2 class="section__title">Rust and the kernel, in parallel</h2>
+      <section class="section reveal">
+        <p class="section__label">You are here</p>
+        <h2 class="section__title">Phases 0–1 are done in the repo</h2>
         <p class="section__lead">
-          Let each OS milestone pull the next language idea. Full syllabus in the learn guide.
-        </p>
-        <div class="glass">
-          <pre class="code-block">Week 1  ownership + freestanding binary
-Week 2  modules + VGA hello
-Month 2 unsafe + interrupts
-Month 3 alloc + paging
-Month 4+ scheduler → syscalls → holo UI</pre>
-        </div>
-        <p style="margin-top: 1.25rem">
-          <a class="btn btn--ghost" href="docs/learn.html">Open learning guide</a>
-        </p>
-      </section>
-
-      <section class="section reveal" id="roadmap">
-        <p class="section__label">Roadmap</p>
-        <h2 class="section__title">Phases 0 → 7+</h2>
-        <p class="section__lead">
-          Vertical slices. Every phase ends with something you can demo — Phase 7 is a stretch holographic
-          desktop.
+          The public HolOS tree already boots <strong style="color: var(--text)">HolOS online</strong> in
+          QEMU. The course explains how — then takes you toward interrupts and beyond.
         </p>
         <ol class="phase-list">
           <li class="glass">
             <span class="num">00 ✓</span>
             <div>
-              <strong>Brand &amp; scaffold</strong>
-              <span>Done — site, CI, freestanding crate</span>
+              <strong>Brand &amp; course site</strong>
+              <span>You are reading it</span>
             </div>
           </li>
           <li class="glass">
             <span class="num">01 ✓</span>
             <div>
               <strong>Boot &amp; hello</strong>
-              <span>Done — <code>cargo run</code> shows HolOS online in QEMU</span>
+              <span>Explained in Setup + Basics</span>
             </div>
           </li>
           <li class="glass">
-            <span class="num">02–05</span>
+            <span class="num">02</span>
             <div>
-              <strong>Interrupts → memory → tasks → syscalls</strong>
-              <span>The core of “what a kernel does”</span>
-            </div>
-          </li>
-          <li class="glass">
-            <span class="num">07+</span>
-            <div>
-              <strong>Holo desktop (stretch)</strong>
-              <span>Frosted panels on a framebuffer, inspired by this site</span>
+              <strong>Interrupts next</strong>
+              <span>See the phase curriculum when you finish basics</span>
             </div>
           </li>
         </ol>
         <p style="margin-top: 1.25rem">
-          <a class="btn btn--ghost" href="docs/roadmap.html">Full roadmap</a>
+          <a class="btn btn--ghost" href="course/phases.html">View full curriculum</a>
+          <a class="btn btn--ghost" href="docs/architecture.html" style="margin-left: 0.5rem">Architecture</a>
         </p>
       </section>
 
-      <section class="section reveal" id="architecture">
-        <p class="section__label">Architecture</p>
-        <h2 class="section__title">Boot flow sketch</h2>
-        <p class="section__lead">x86_64, QEMU-first, Phil Opp–compatible teaching patterns.</p>
-        <div class="glass arch-flow">
-          <span class="node">Firmware</span>
-          <span class="arrow">→</span>
-          <span class="node">Bootloader</span>
-          <span class="arrow">→</span>
-          <span class="node">_start</span>
-          <span class="arrow">→</span>
-          <span class="node">IRQ / MM</span>
-          <span class="arrow">→</span>
-          <span class="node">Tasks</span>
-          <span class="arrow">→</span>
-          <span class="node">Userspace</span>
-        </div>
-        <p style="margin-top: 1.25rem">
-          <a class="btn btn--ghost" href="docs/architecture.html">Architecture notes</a>
-        </p>
-      </section>
-
-      <section class="section reveal" id="build">
-        <p class="section__label">Build locally</p>
-        <h2 class="section__title">Kernel stub + this site</h2>
-        <p class="section__lead">Clone from github.com/KawaiiSane/holos and run the commands below.</p>
+      <section class="section reveal" id="quickstart">
+        <p class="section__label">Quick start</p>
+        <h2 class="section__title">Already know the tools?</h2>
+        <p class="section__lead">Jump in. Prefer a guided path? Use Start the course above.</p>
         <div class="glass">
-          <pre class="code-block">rustup toolchain install nightly
+          <pre class="code-block">git clone https://github.com/KawaiiSane/holos.git
+cd holos
 rustup component add rust-src llvm-tools-preview
 cargo install bootimage
-cargo run -p holos_kernel
-
-python3 -m http.server 8080 --directory site</pre>
+cargo run -p holos_kernel</pre>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <span>HolOS — MIT License — educational hobby OS</span>
+      <span>HolOS — MIT — educational hobby OS + course</span>
       <span><a href="https://os.phil-opp.com/" rel="noopener">Inspired by Phil Opp</a></span>
     </footer>
 

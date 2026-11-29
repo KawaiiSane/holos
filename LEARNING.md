@@ -1,5 +1,12 @@
 # Learning Rust + HolOS in Parallel
 
+The friendly, subsectioned course lives on the website:
+
+- Local: open `site/index.html` → **Start the course**
+- Live: https://kawaiisane.github.io/holos/course/
+
+This file is the short markdown mirror for the repo.
+
 Do not wait until you “finish Rust” to touch the kernel. Let each HolOS phase
 pull the next language idea.
 

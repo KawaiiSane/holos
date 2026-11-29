@@ -21,10 +21,12 @@
         <img src="../assets/logo.svg" width="32" height="32" alt="" />
         HolOS
       </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="learn.html">Learn</a></li>
+        <li><a href="../course/index.html">Course</a></li>
+        <li><a href="../course/setup/index.html">Setup</a></li>
+        <li><a href="../course/basics/index.html">Basics</a></li>
         <li><a href="roadmap.html">Roadmap</a></li>
-        <li><a href="architecture.html" aria-current="page">Architecture</a></li>
         <li>
           <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
@@ -33,7 +35,10 @@
     <header class="page-hero">
       <p class="section__label">Design</p>
       <h1>Architecture sketch</h1>
-      <p class="section__lead">x86_64 educational kernel. Docs track the code — update both when reality changes.</p>
+      <p class="section__lead">
+        x86_64 educational kernel. Prefer the
+        <a href="../course/basics/02-boot.html">boot lesson</a> if you are new.
+      </p>
     </header>
     <article class="prose">
       <h2>Boot flow</h2>
@@ -44,7 +49,7 @@
         <span class="arrow">→</span>
         <span class="node">holos_kernel::_start</span>
         <span class="arrow">→</span>
-        <span class="node">Early console</span>
+        <span class="node">VGA banner</span>
         <span class="arrow">→</span>
         <span class="node">IRQ / MM / sched</span>
       </div>
@@ -52,19 +57,17 @@
       <ul>
         <li>Vertical slices with a QEMU demo each phase</li>
         <li>Safe wrappers over unsafe MMIO and assembly</li>
-        <li>Phil Opp–compatible teaching path, HolOS branding</li>
+        <li>Course site teaches the why; repo holds the code</li>
       </ul>
       <h2>Early console</h2>
       <p>
-        Phase 0/1 use the VGA text buffer at <code>0xb8000</code> (see <code>kernel/src/vga.rs</code>).
-        Serial comes next for nicer logging.
+        Phase 1 uses the VGA text buffer at <code>0xb8000</code> (see
+        <code>kernel/src/vga.rs</code> and the
+        <a href="../course/basics/04-vga.html">VGA lesson</a>).
       </p>
-      <h2>Phase 7 stretch</h2>
-      <p>
-        Linear framebuffer compositor with frosted-panel aesthetics matching this site. Labeled
-        experimental — not required for HolOS to be useful.
+      <p style="margin-top: 1.5rem">
+        <a class="btn btn--primary" href="../course/index.html">Open the course</a>
       </p>
-      <p>Also see repo <code>docs/architecture.md</code> and <code>docs/memory-map.md</code>.</p>
     </article>
     <footer class="footer">
       <span>HolOS — see through the machine</span>

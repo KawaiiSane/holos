@@ -12,13 +12,15 @@ tasks, and (eventually) a holographic glassmorphic desktop experiment.
 
 ## Quick start
 
-### Preview the site
+### Preview the course site
 
 ```bash
 python3 -m http.server 8080 --directory site
-# open http://localhost:8080
+# open http://localhost:8080 — start the course from the homepage
 # live: https://kawaiisane.github.io/holos/
 ```
+
+The site is a full beginner course: **Setup → Kernel basics → Rust in parallel → Phases**.
 
 ### Boot the kernel in QEMU
 

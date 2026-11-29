@@ -33,4 +33,21 @@
   } else {
     reveals.forEach((el) => el.classList.add("is-visible"));
   }
+
+  const toggle = document.querySelector(".nav__toggle");
+  const links = document.querySelector(".nav__links");
+  if (toggle && links) {
+    toggle.addEventListener("click", () => {
+      const open = links.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
+
+  const sideBtn = document.querySelector("[data-side-toggle]");
+  const side = document.getElementById("course-side");
+  if (sideBtn && side) {
+    sideBtn.addEventListener("click", () => {
+      side.classList.toggle("is-open");
+    });
+  }
 })();

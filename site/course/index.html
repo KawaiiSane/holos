@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Build your own OS course — HolOS Course</title>
+    <meta name="description" content="A guided path: set up your machine, learn kernel basics, build HolOS, and learn Rust in parallel." />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../index.html">
+        <img src="../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
+      <ul class="nav__links">
+        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+      </ul>
+    </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
+    <div class="course-shell">
+      <aside class="course-side glass" id="course-side">
+        <p class="course-side__title">Course</p>
+        <nav>
+          <a href="../course/index.html" aria-current="page">Overview</a>
+          <div class="group">Setup</div>
+          <a href="../course/setup/01-rust.html">Install Rust</a>
+          <a href="../course/setup/02-qemu.html">QEMU &amp; bootimage</a>
+          <a href="../course/setup/03-clone-run.html">Clone &amp; first boot</a>
+          <a href="../course/setup/04-layout.html">Project layout</a>
+          <div class="group">Kernel basics</div>
+          <a href="../course/basics/01-what-is-kernel.html">What is a kernel?</a>
+          <a href="../course/basics/02-boot.html">Boot process</a>
+          <a href="../course/basics/03-no-std.html">no_std Rust</a>
+          <a href="../course/basics/04-vga.html">VGA console</a>
+          <a href="../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <div class="group">Learn in parallel</div>
+          <a href="../course/rust-parallel.html">Rust + HolOS path</a>
+          <a href="../course/phases.html">Phase curriculum</a>
+        </nav>
+      </aside>
+      <article class="lesson">
+        <div class="lesson__meta"><span class="chip ">Start here</span><span class="chip ">Beginner friendly</span></div>
+        <h1>Build your own OS course</h1>
+        <p class="lede">A guided path: set up your machine, learn kernel basics, build HolOS, and learn Rust in parallel.</p>
+
+        <div class="panel-grid panel-grid--2" style="margin-bottom:1.5rem">
+          <a class="glass track-card" href="setup/index.html">
+            <p class="eyebrow">Module A</p>
+            <h3>Setup</h3>
+            <p>Toolchain, QEMU, clone the repo, and get HolOS online on your machine.</p>
+          </a>
+          <a class="glass track-card" href="basics/index.html">
+            <p class="eyebrow">Module B</p>
+            <h3>Kernel basics</h3>
+            <p>What a kernel is, how boot works, no_std Rust, and the VGA hello path.</p>
+          </a>
+          <a class="glass track-card" href="rust-parallel.html">
+            <p class="eyebrow">Module C</p>
+            <h3>Rust in parallel</h3>
+            <p>Which Rust ideas to learn while you build each HolOS phase.</p>
+          </a>
+          <a class="glass track-card" href="phases.html">
+            <p class="eyebrow">Module D</p>
+            <h3>Phase curriculum</h3>
+            <p>From brand site to interrupts, memory, tasks, syscalls, and holo UI.</p>
+          </a>
+        </div>
+        <h2>How to use this course</h2>
+        <ol class="steps">
+          <li><strong style="color:var(--text)">Finish Setup first.</strong> You need Rust nightly, QEMU, and a working <code>cargo run</code>.</li>
+          <li><strong style="color:var(--text)">Read Kernel basics in order.</strong> Short lessons — concept, then how HolOS does it.</li>
+          <li><strong style="color:var(--text)">Keep a learning log.</strong> One note per idea: no_std, VGA, bootloader, panic.</li>
+          <li><strong style="color:var(--text)">Follow phases as demos.</strong> Each phase ends with something you can show in QEMU.</li>
+        </ol>
+        <div class="callout callout--tip">
+          <strong>Suggested pace</strong>
+          <p>~30% Rust Book / tiny host programs · ~70% HolOS. Do not wait to “finish Rust” before touching the kernel.</p>
+        </div>
+
+        <div class="lesson-nav">
+          
+          <a class="next" href="../course/setup/index.html"><span>Next</span><strong>Setup overview</strong></a>
+        </div>
+      </article>
+    </div>
+    <footer class="footer">
+      <span>HolOS Course — build your own OS · learn Rust in parallel</span>
+      <a href="https://os.phil-opp.com/" rel="noopener">Inspired by Phil Opp</a>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

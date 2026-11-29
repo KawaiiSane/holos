@@ -36,9 +36,17 @@ jobs:
           test -f site/index.html
           test -f site/styles.css
           test -f site/app.js
+          test -f site/course/index.html
+          test -f site/course/setup/index.html
+          test -f site/course/setup/01-rust.html
+          test -f site/course/basics/index.html
+          test -f site/course/basics/01-what-is-kernel.html
+          test -f site/course/rust-parallel.html
+          test -f site/course/phases.html
           test -f site/docs/learn.html
           test -f site/docs/roadmap.html
           test -f site/docs/architecture.html
+
 
   pages:
     name: Deploy GitHub Pages
