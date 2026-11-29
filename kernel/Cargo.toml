@@ -14,3 +14,22 @@ path = "src/lib.rs"
 [[bin]]
 name = "holos_kernel"
 path = "src/main.rs"
+
+[dependencies]
+# Declared so `bootimage` can link the BIOS bootloader; not imported by kernel code.
+bootloader = "0.9.23"
+
+[lints.cargo]
+# bootloader is consumed by the bootimage tool, not by Rust `use` statements.
+unused_dependencies = "allow"
+
+[package.metadata.bootimage]
+# Interactive `cargo run` keeps the QEMU window; CI can override with -display none later.
+test-args = [
+    "-device", "isa-debug-exit,iobase=0xf4,iosize=0x04",
+    "-serial", "stdio",
+    "-display", "none",
+]
+test-success-exit-code = 33
+
+

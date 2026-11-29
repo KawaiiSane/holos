@@ -32,7 +32,7 @@
         <li><a href="docs/roadmap.html">Roadmap</a></li>
         <li><a href="docs/architecture.html">Architecture</a></li>
         <li>
-          <a class="btn btn--ghost" href="https://github.com/YOUR_USERNAME/holos" rel="noopener"
+          <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener"
             >GitHub</a
           >
         </li>
@@ -49,7 +49,7 @@
           <h1 class="hero__brand">HolOS</h1>
           <p class="hero__tag">See through the machine — an educational Rust kernel, built in the open.</p>
           <div class="hero__cta">
-            <a class="btn btn--primary" href="https://github.com/YOUR_USERNAME/holos" rel="noopener"
+            <a class="btn btn--primary" href="https://github.com/KawaiiSane/holos" rel="noopener"
               >View on GitHub</a
             >
             <a class="btn btn--ghost" href="#build">Build locally</a>
@@ -108,17 +108,17 @@ Month 4+ scheduler → syscalls → holo UI</pre>
         </p>
         <ol class="phase-list">
           <li class="glass">
-            <span class="num">00</span>
+            <span class="num">00 ✓</span>
             <div>
               <strong>Brand &amp; scaffold</strong>
-              <span>Site, CI, freestanding crate builds</span>
+              <span>Done — site, CI, freestanding crate</span>
             </div>
           </li>
           <li class="glass">
-            <span class="num">01</span>
+            <span class="num">01 ✓</span>
             <div>
               <strong>Boot &amp; hello</strong>
-              <span>QEMU shows HolOS online</span>
+              <span>Done — <code>cargo run</code> shows HolOS online in QEMU</span>
             </div>
           </li>
           <li class="glass">
@@ -166,11 +166,12 @@ Month 4+ scheduler → syscalls → holo UI</pre>
       <section class="section reveal" id="build">
         <p class="section__label">Build locally</p>
         <h2 class="section__title">Kernel stub + this site</h2>
-        <p class="section__lead">Replace YOUR_USERNAME after you create the GitHub repo.</p>
+        <p class="section__lead">Clone from github.com/KawaiiSane/holos and run the commands below.</p>
         <div class="glass">
           <pre class="code-block">rustup toolchain install nightly
-rustup target add x86_64-unknown-none
-cargo build -p holos_kernel --target x86_64-unknown-none
+rustup component add rust-src llvm-tools-preview
+cargo install bootimage
+cargo run -p holos_kernel
 
 python3 -m http.server 8080 --directory site</pre>
         </div>

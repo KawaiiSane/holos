@@ -2,47 +2,44 @@
 
 Freestanding Rust kernel for **HolOS** (`#![no_std]`, `#![no_main]`).
 
-## Build
-
-From the repository root:
+## Prerequisites
 
 ```bash
-cargo build -p holos_kernel --target x86_64-unknown-none
+rustup toolchain install nightly
+rustup component add rust-src llvm-tools-preview
+cargo install bootimage
+# also: qemu-system-x86_64
 ```
 
-The default workspace [`.cargo/config.toml`](../.cargo/config.toml) already
-selects `x86_64-unknown-none`.
+## Build
 
-## What works today (Phase 0)
+From the repository root (custom target [`x86_64-holos.json`](../x86_64-holos.json) is the workspace default):
 
+```bash
+cargo build -p holos_kernel
+```
+
+## Run in QEMU
+
+```bash
+cargo run -p holos_kernel
+```
+
+Uses the `bootimage` runner from [`.cargo/config.toml`](../.cargo/config.toml). You should see **HolOS online** in cyan VGA text.
+
+Or build the disk image explicitly:
+
+```bash
+cargo bootimage -p holos_kernel
+qemu-system-x86_64 -drive format=raw,file=target/x86_64-holos/debug/bootimage-holos_kernel.bin
+```
+
+## What works (Phase 1)
+
+- `bootloader` 0.9 + `bootimage` (Phil Opp second-edition path)
 - Panic handler
-- `_start` entry that writes **HolOS online** to the VGA text buffer helpers
-- Library module `vga` for 80×25 text mode
-
-Without a bootloader, the raw ELF is not a bootable disk image. That is Phase 1.
-
-## Phase 1 — QEMU hello (next)
-
-Goal: QEMU shows the HolOS banner.
-
-1. Install tools:
-
-   ```bash
-   cargo install bootimage
-   rustup component add llvm-tools-preview
-   ```
-
-2. Follow [Phil Opp: A Minimal Rust Kernel](https://os.phil-opp.com/minimal-rust-kernel/)
-   using this crate as your kernel package (add `bootloader` dependency, enable
-   the `bootimage` runner in `.cargo/config.toml`).
-
-3. Run:
-
-   ```bash
-   cargo run -p holos_kernel
-   ```
-
-Expected: VGA (or serial) output containing `HolOS online`.
+- `_start` writes **HolOS online** via VGA text mode (`0xb8000`)
+- Library module `vga`
 
 ## Layout
 
@@ -53,4 +50,4 @@ src/
   vga.rs     # VGA text buffer
 ```
 
-Future modules (see repo `ROADMAP.md`): `interrupts/`, `memory/`, `sched/`, `syscall/`.
+Next (Phase 2): interrupts / IDT / timer — see repo `ROADMAP.md`.

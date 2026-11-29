@@ -22,7 +22,7 @@ Firmware (BIOS/UEFI)
 | Identity / bootloader maps | Early physical access |
 | Kernel higher-half | Kernel code, data, heap |
 | User space (Phase 5+) | Per-process virtual memory |
-| VGA text `0xb8000` | Early console (Phase 1) |
+| VGA text `0xb8000` | Early console (Phase 1 ✅ — HolOS online) |
 | Framebuffer (Phase 7+) | Holo desktop pixels |
 
 ## Crate layout

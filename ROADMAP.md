@@ -4,14 +4,14 @@ Educational Rust kernel — *see through the machine*.
 
 ```text
 Phase 0 → 1 → 2 → 3 → 4 → 5 → 6 → 7+
-Brand     Boot  IRQ  Mem  Tasks Sys  Polish Holo desktop
+Brand ✅  Boot ✅  IRQ  Mem  Tasks Sys  Polish Holo desktop
 ```
 
 | Phase | Focus | Demo milestone | Parallel Rust learning |
 |-------|--------|----------------|------------------------|
-| **0** | Brand, repo, site, CI | Glass site opens locally; kernel stub builds | rustup, cargo, ownership |
-| **1** | Freestanding boot | QEMU shows HolOS banner | `no_std`, panic, modules |
-| **2** | GDT/IDT, timer, exceptions | Tick + handled page fault | `unsafe`, statics, spin locks |
+| **0** ✅ | Brand, repo, site, CI | Glass site opens locally; kernel stub builds | rustup, cargo, ownership |
+| **1** ✅ | Freestanding boot | QEMU shows HolOS banner | `no_std`, panic, modules |
+| **2** (next) | GDT/IDT, timer, exceptions | Tick + handled page fault | `unsafe`, statics, spin locks |
 | **3** | PMM, paging, heap | `Box` / `Vec` in kernel | alloc, alignment, slices |
 | **4** | Scheduling | Two tasks alternate | context, `Send` / `Sync` intuition |
 | **5** | Userspace + syscalls | Tiny `init` prints via syscall | ABI, ELF basics |
@@ -20,18 +20,18 @@ Brand     Boot  IRQ  Mem  Tasks Sys  Polish Holo desktop
 
 ## Phase notes
 
-### Phase 0 — Brand & scaffold (current)
+### Phase 0 — Brand & scaffold ✅
 
 - MIT repo, glassmorphic site, learning syllabus
-- `holos_kernel` freestanding crate builds for `x86_64-unknown-none`
+- Site: https://kawaiisane.github.io/holos/
 
-### Phase 1 — Boot + Hello
+### Phase 1 — Boot + Hello ✅
 
-- Bootloader integration (`bootloader` + `bootimage` or current Phil Opp path)
-- VGA / serial: print `HolOS online`
-- `cargo run` (or documented QEMU invocation) boots the image
+- `bootloader` 0.9 + `bootimage`
+- Custom target `x86_64-holos.json`
+- `cargo run -p holos_kernel` → QEMU shows **HolOS online**
 
-### Phase 2 — Interrupts
+### Phase 2 — Interrupts (next)
 
 - Interrupt descriptor table, double-fault stack
 - PIT/APIC timer tick
@@ -65,4 +65,5 @@ translucent panels, cyan–teal accents, not required for HolOS to be “useful.
 
 ## Explicitly later
 
-Networking, full filesystems, SMP, real-hardware installers, crates.io publish.
+Networking, full filesystems, SMP, real-hardware installers, crates.io publish,
+bootloader 0.11 / `bootloader_api` migration.

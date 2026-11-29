@@ -17,30 +17,28 @@ tasks, and (eventually) a holographic glassmorphic desktop experiment.
 ```bash
 python3 -m http.server 8080 --directory site
 # open http://localhost:8080
+# live: https://kawaiisane.github.io/holos/
 ```
 
-### Build the kernel stub
+### Boot the kernel in QEMU
 
 ```bash
 rustup toolchain install nightly
-rustup default nightly
-rustup target add x86_64-unknown-none
+rustup component add rust-src llvm-tools-preview
+cargo install bootimage
 
-cargo build -p holos_kernel --target x86_64-unknown-none
+cargo run -p holos_kernel
 ```
 
-### Boot in QEMU (Phase 1)
+QEMU should show cyan **HolOS online** on a black VGA screen.
 
-Once `bootimage` is installed and the bootloader entry is wired (see
-[`kernel/README.md`](kernel/README.md)):
+Build only (no QEMU):
 
 ```bash
-cargo install bootimage
-cargo run -p holos_kernel   # uses .cargo/config.toml runner when configured
+cargo build -p holos_kernel
 ```
 
-Today the stub **compiles** as a freestanding binary and includes VGA text helpers
-ready for a bootloader-powered QEMU session. Follow Phase 1 in [`ROADMAP.md`](ROADMAP.md).
+More detail: [`kernel/README.md`](kernel/README.md).
 
 ## Repository map
 
@@ -59,7 +57,7 @@ adapted into this branded tree — learn the ideas, then make them yours.
 
 ## Roadmap (summary)
 
-0 Brand/site → 1 Boot/hello → 2 Interrupts → 3 Memory → 4 Tasks → 5 Syscalls → 6 Polish → **7+ Holo desktop (stretch)**
+0 Brand/site ✅ → 1 Boot/hello ✅ → 2 Interrupts → 3 Memory → 4 Tasks → 5 Syscalls → 6 Polish → **7+ Holo desktop (stretch)**
 
 ## License
 
@@ -67,5 +65,4 @@ adapted into this branded tree — learn the ideas, then make them yours.
 
 ## Contributing
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Replace `YOUR_USERNAME` in links after you
-create the GitHub repository — then push when ready.
+See [`CONTRIBUTING.md`](CONTRIBUTING.md). Repo: [github.com/KawaiiSane/holos](https://github.com/KawaiiSane/holos).

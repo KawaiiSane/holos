@@ -1,6 +1,8 @@
 # HolOS site
 
-Static glassmorphic holographic landing + docs. No build step — works on GitHub Pages.
+Static glassmorphic holographic landing + docs. No build step.
+
+Live: https://kawaiisane.github.io/holos/
 
 ## Local preview
 
@@ -10,8 +12,7 @@ python3 -m http.server 8080 --directory site
 
 Open http://localhost:8080
 
-## GitHub Pages (when you deploy)
+## GitHub Pages
 
-1. Push this repo to GitHub
-2. Settings → Pages → deploy from `/site` on `main`, **or** uncomment the `pages` job in `.github/workflows/ci.yml`
-3. Replace `YOUR_USERNAME` in HTML/README links
+Deploy from the `site/` folder on `main`, or use the `pages` job in
+`.github/workflows/ci.yml` (GitHub Actions source).

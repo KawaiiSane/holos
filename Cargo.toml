@@ -5,4 +5,4 @@ members = ["kernel"]
 [workspace.package]
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/YOUR_USERNAME/holos"
+repository = "https://github.com/KawaiiSane/holos"

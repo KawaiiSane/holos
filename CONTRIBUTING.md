@@ -7,38 +7,36 @@ clever one-liners.
 
 - Fix docs typos or clarify a learning step in `LEARNING.md` / `ROADMAP.md`
 - Improve the glassmorphic site under `site/`
-- Kernel work aligned with the current roadmap phase
+- Kernel work aligned with the current roadmap phase (Phase 2+ next)
 - Issues labeled `good first issue`
 
 ## Development setup
 
-1. Install [Rust](https://rustup.rs/) (nightly) and the `x86_64-unknown-none` target:
+1. Install [Rust](https://rustup.rs/) nightly + components (see `rust-toolchain.toml`):
 
    ```bash
    rustup toolchain install nightly
-   rustup default nightly
-   rustup target add x86_64-unknown-none
    rustup component add rust-src llvm-tools-preview
    ```
 
 2. Install [QEMU](https://www.qemu.org/) (`qemu-system-x86_64`).
 
-3. Optional (Phase 1 boot image):
+3. Install `bootimage`:
 
    ```bash
    cargo install bootimage
    ```
 
-4. Build the kernel stub:
+4. Build / run the kernel (custom target `x86_64-holos.json` via `.cargo/config.toml`):
 
    ```bash
-   cargo build -p holos_kernel --target x86_64-unknown-none
+   cargo build -p holos_kernel
+   cargo run -p holos_kernel
    ```
 
 5. Preview the site:
 
    ```bash
-   # from repo root — any static server
    python3 -m http.server 8080 --directory site
    ```
 
