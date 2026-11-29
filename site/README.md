@@ -9,7 +9,7 @@ Live: https://kawaiisane.github.io/holos/
 | Path | Purpose |
 |------|---------|
 | `index.html` | Friendly course hub |
-| `course/` | Full curriculum (Setup, Basics, Rust parallel, Phases) |
+| `course/` | Full curriculum (Setup, Basics, Interrupts, Parallel Rust) |
 | `docs/` | Roadmap + architecture (links into course) |
 
 ## Local preview

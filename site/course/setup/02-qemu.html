@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,42 +39,39 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Setup 02</span></div>
+        <div class="lesson__meta"><span class="chip ">Setup</span></div>
         <h1>QEMU and bootimage</h1>
         <p class="lede">Virtualize x86_64 and turn the kernel ELF into something that actually boots.</p>
 
         <h2>QEMU</h2>
-        <p>QEMU is a virtual machine. HolOS boots inside it so you never risk your real PC. You need the binary <code>qemu-system-x86_64</code>.</p>
+        <p>QEMU is a virtual machine. HolOS boots inside it so you never risk your real PC.</p>
         <div class="glass"><pre class="code-block"># Debian / Ubuntu
 sudo apt install qemu-system-x86
-
-# Fedora
-sudo dnf install qemu-system-x86
 
 # macOS (Homebrew)
 brew install qemu
 
 qemu-system-x86_64 --version</pre></div>
         <h2>bootimage</h2>
-        <p>Your kernel compiles to an ELF file. A <strong style="color:var(--text)">bootloader</strong> must load that ELF. The <code>bootimage</code> tool links HolOS with <code>bootloader</code> 0.9 and runs QEMU for you.</p>
-        <div class="glass"><pre class="code-block">cargo install bootimage
-bootimage --help</pre></div>
-        <h2>How cargo run works</h2>
-        <p>In <code>.cargo/config.toml</code>, HolOS sets a <code>runner</code> for bare-metal targets:</p>
-        <div class="glass"><pre class="code-block">[target.'cfg(target_os = "none")']
-runner = "bootimage runner"</pre></div>
-        <p>So <code>cargo run -p holos_kernel</code> means: build kernel → build bootloader image → start QEMU.</p>
+        <p>Your kernel compiles to an ELF file. A bootloader must load that ELF. The <code>bootimage</code> tool links HolOS with a BIOS bootloader and starts QEMU for you.</p>
+        <div class="glass"><pre class="code-block">cargo install bootimage</pre></div>
+        <p>In <code>.cargo/config.toml</code>, HolOS sets <code>runner = "bootimage runner"</code>, so <code>cargo run</code> means build → image → QEMU.</p>
 
         <div class="lesson-nav">
           <a href="../../course/setup/01-rust.html"><span>Previous</span><strong>Install Rust</strong></a>
-          <a class="next" href="../../course/setup/03-clone-run.html"><span>Next</span><strong>Clone &amp; first boot</strong></a>
+          <a class="next" href="../../course/setup/03-clone-run.html"><span>Next</span><strong>Clone & first boot</strong></a>
         </div>
       </article>
     </div>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Build your own OS course — HolOS Course</title>
-    <meta name="description" content="A guided path: set up your machine, learn kernel basics, build HolOS, and learn Rust in parallel." />
+    <meta name="description" content="A guided path: set up your machine, learn kernel ideas, build HolOS, and learn Rust in parallel." />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../course/interrupts/index.html">Interrupts</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,45 +39,50 @@
           <a href="../course/basics/02-boot.html">Boot process</a>
           <a href="../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../course/basics/04-vga.html">VGA console</a>
-          <a href="../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../course/phases.html">Phase curriculum</a>
+          <a href="../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
         <div class="lesson__meta"><span class="chip ">Start here</span><span class="chip ">Beginner friendly</span></div>
         <h1>Build your own OS course</h1>
-        <p class="lede">A guided path: set up your machine, learn kernel basics, build HolOS, and learn Rust in parallel.</p>
+        <p class="lede">A guided path: set up your machine, learn kernel ideas, build HolOS, and learn Rust in parallel.</p>
 
         <div class="panel-grid panel-grid--2" style="margin-bottom:1.5rem">
           <a class="glass track-card" href="setup/index.html">
             <p class="eyebrow">Module A</p>
             <h3>Setup</h3>
-            <p>Toolchain, QEMU, clone the repo, and get HolOS online on your machine.</p>
+            <p>Install tools and boot HolOS on your machine for the first time.</p>
           </a>
           <a class="glass track-card" href="basics/index.html">
             <p class="eyebrow">Module B</p>
             <h3>Kernel basics</h3>
-            <p>What a kernel is, how boot works, no_std Rust, and the VGA hello path.</p>
+            <p>What a kernel is, how machines boot, freestanding Rust, and the VGA console.</p>
+          </a>
+          <a class="glass track-card" href="interrupts/index.html">
+            <p class="eyebrow">Module C</p>
+            <h3>Interrupts</h3>
+            <p>Exceptions, the IDT, the PIC, and a live hardware timer in QEMU.</p>
           </a>
           <a class="glass track-card" href="rust-parallel.html">
-            <p class="eyebrow">Module C</p>
-            <h3>Rust in parallel</h3>
-            <p>Which Rust ideas to learn while you build each HolOS phase.</p>
-          </a>
-          <a class="glass track-card" href="phases.html">
             <p class="eyebrow">Module D</p>
-            <h3>Phase curriculum</h3>
-            <p>From brand site to interrupts, memory, tasks, syscalls, and holo UI.</p>
+            <h3>Rust in parallel</h3>
+            <p>Which language ideas to practice while you build each milestone.</p>
           </a>
         </div>
         <h2>How to use this course</h2>
         <ol class="steps">
-          <li><strong style="color:var(--text)">Finish Setup first.</strong> You need Rust nightly, QEMU, and a working <code>cargo run</code>.</li>
-          <li><strong style="color:var(--text)">Read Kernel basics in order.</strong> Short lessons — concept, then how HolOS does it.</li>
-          <li><strong style="color:var(--text)">Keep a learning log.</strong> One note per idea: no_std, VGA, bootloader, panic.</li>
-          <li><strong style="color:var(--text)">Follow phases as demos.</strong> Each phase ends with something you can show in QEMU.</li>
+          <li><strong style="color:var(--text)">Finish Setup first.</strong> You need a working <code>cargo run</code> before theory sticks.</li>
+          <li><strong style="color:var(--text)">Read lessons in order.</strong> Each page teaches one idea, then shows how HolOS does it.</li>
+          <li><strong style="color:var(--text)">Keep a learning log.</strong> One short note per concept beats copying code blindly.</li>
+          <li><strong style="color:var(--text)">Build the demos.</strong> Every module ends with something you can see in QEMU.</li>
         </ol>
         <div class="callout callout--tip">
           <strong>Suggested pace</strong>

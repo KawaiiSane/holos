@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learn Rust in parallel — HolOS Course</title>
-    <meta name="description" content="A syllabus that pairs Rust Book chapters with HolOS phases so you learn both at once." />
+    <meta name="description" content="A syllabus that pairs Rust practice with HolOS milestones so you learn both at once." />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../course/interrupts/index.html">Interrupts</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,47 +39,42 @@
           <a href="../course/basics/02-boot.html">Boot process</a>
           <a href="../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../course/basics/04-vga.html">VGA console</a>
-          <a href="../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../course/rust-parallel.html" aria-current="page">Rust + HolOS path</a>
-          <a href="../course/phases.html">Phase curriculum</a>
+          <a href="../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Module C</span></div>
+        <div class="lesson__meta"><span class="chip ">Module D</span></div>
         <h1>Learn Rust in parallel</h1>
-        <p class="lede">A syllabus that pairs Rust Book chapters with HolOS phases so you learn both at once.</p>
+        <p class="lede">A syllabus that pairs Rust practice with HolOS milestones so you learn both at once.</p>
 
         <h2>Rule</h2>
         <p>Do not wait until you finish the Rust Book. Let each HolOS milestone pull the next language idea.</p>
-        <h2>Syllabus map</h2>
         <div class="glass" style="overflow:auto">
-          <pre class="code-block">When      Rust focus              HolOS focus
-Week 1    ownership, structs      toolchain, freestanding, panic
-Week 2    modules, Result         boot + VGA hello
-Weeks 3–4 unsafe, statics         exceptions &amp; IDT
-Month 2   interior mutability     timer + keyboard
-Month 3   alloc, slices           paging + heap
-Month 4+  deeper unsafe wrappers  scheduler → syscalls</pre>
+          <pre class="code-block">Focus                 Practice in Rust              Build in HolOS
+Getting started      ownership, structs           toolchain, freestanding entry
+First output         modules, Result              VGA / serial printing
+CPU events           unsafe, statics, Mutex       IDT, PIC, timer handlers
+Memory (next)        alloc, slices, alignment     frames, paging, heap
+Tasks (later)        deeper unsafe wrappers       context switch, scheduler</pre>
         </div>
-        <h2>Host practice (safe Rust)</h2>
-        <p>Build these as normal <code>std</code> programs first, then port ideas into the kernel:</p>
+        <h2>Host practice</h2>
         <ul>
-          <li>Bitmap freelist (page allocator practice)</li>
-          <li>Ring buffer (keyboard/serial queue)</li>
+          <li>Bitmap freelist simulator</li>
+          <li>Ring buffer for keyboard bytes</li>
           <li>Fake memory-map parser</li>
-        </ul>
-        <h2>Resources</h2>
-        <ul>
-          <li><a href="https://doc.rust-lang.org/book/" rel="noopener">The Rust Book</a></li>
-          <li><a href="https://os.phil-opp.com/" rel="noopener">Writing an OS in Rust</a></li>
-          <li><a href="https://wiki.osdev.org/" rel="noopener">OSDev Wiki</a></li>
-          <li>Repo file <code>LEARNING.md</code></li>
         </ul>
 
         <div class="lesson-nav">
-          <a href="../course/basics/05-phase1-recap.html"><span>Previous</span><strong>Phase 1 recap</strong></a>
-          <a class="next" href="../course/phases.html"><span>Next</span><strong>Phase curriculum</strong></a>
+          <a href="../course/interrupts/04-try.html"><span>Previous</span><strong>Try it in QEMU</strong></a>
+          <a class="next" href="../course/curriculum.html"><span>Next</span><strong>What you'll build next</strong></a>
         </div>
       </article>
     </div>

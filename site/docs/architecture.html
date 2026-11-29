@@ -24,9 +24,8 @@
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
         <li><a href="../course/index.html">Course</a></li>
-        <li><a href="../course/setup/index.html">Setup</a></li>
-        <li><a href="../course/basics/index.html">Basics</a></li>
-        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="../course/interrupts/index.html">Interrupts</a></li>
+        <li><a href="roadmap.html">What’s next</a></li>
         <li>
           <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
@@ -36,8 +35,9 @@
       <p class="section__label">Design</p>
       <h1>Architecture sketch</h1>
       <p class="section__lead">
-        x86_64 educational kernel. Prefer the
-        <a href="../course/basics/02-boot.html">boot lesson</a> if you are new.
+        Prefer the course if you are learning —
+        <a href="../course/basics/02-boot.html">boot</a> and
+        <a href="../course/interrupts/02-idt.html">IDT</a> lessons explain the why.
       </p>
     </header>
     <article class="prose">
@@ -47,24 +47,18 @@
         <span class="arrow">→</span>
         <span class="node">Bootloader</span>
         <span class="arrow">→</span>
-        <span class="node">holos_kernel::_start</span>
+        <span class="node">_start</span>
         <span class="arrow">→</span>
-        <span class="node">VGA banner</span>
+        <span class="node">GDT / IDT / PIC</span>
         <span class="arrow">→</span>
-        <span class="node">IRQ / MM / sched</span>
+        <span class="node">Timer + keys</span>
       </div>
-      <h2>Principles</h2>
+      <h2>Kernel modules today</h2>
       <ul>
-        <li>Vertical slices with a QEMU demo each phase</li>
-        <li>Safe wrappers over unsafe MMIO and assembly</li>
-        <li>Course site teaches the why; repo holds the code</li>
+        <li><code>vga</code> / <code>serial</code> — early consoles</li>
+        <li><code>gdt</code> — code segment + TSS IST stack</li>
+        <li><code>interrupts</code> — IDT handlers and PIC EOI</li>
       </ul>
-      <h2>Early console</h2>
-      <p>
-        Phase 1 uses the VGA text buffer at <code>0xb8000</code> (see
-        <code>kernel/src/vga.rs</code> and the
-        <a href="../course/basics/04-vga.html">VGA lesson</a>).
-      </p>
       <p style="margin-top: 1.5rem">
         <a class="btn btn--primary" href="../course/index.html">Open the course</a>
       </p>

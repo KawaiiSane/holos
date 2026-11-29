@@ -59,7 +59,9 @@ adapted into this branded tree — learn the ideas, then make them yours.
 
 ## Roadmap (summary)
 
-0 Brand/site ✅ → 1 Boot/hello ✅ → 2 Interrupts → 3 Memory → 4 Tasks → 5 Syscalls → 6 Polish → **7+ Holo desktop (stretch)**
+Site ✅ → First boot ✅ → **Interrupts ✅** → Memory → Multitasking → Userspace → Polish → Holo desktop (stretch)
+
+Course modules: Setup · Basics · Interrupts · Parallel Rust — see [`site/course/`](site/course/).
 
 ## License
 

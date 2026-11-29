@@ -6,7 +6,7 @@
     <title>HolOS — build your own OS course</title>
     <meta
       name="description"
-      content="HolOS is a beginner-friendly course to build a Rust OS kernel from scratch while learning Rust in parallel."
+      content="A beginner-friendly course to build a Rust operating system kernel from scratch while learning Rust in parallel."
     />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
         <li><a href="course/index.html">Course</a></li>
         <li><a href="course/setup/index.html">Setup</a></li>
         <li><a href="course/basics/index.html">Basics</a></li>
-        <li><a href="docs/roadmap.html">Roadmap</a></li>
+        <li><a href="course/interrupts/index.html">Interrupts</a></li>
         <li>
           <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
@@ -47,82 +47,49 @@
         <div class="hero__content">
           <h1 class="hero__brand">HolOS</h1>
           <p class="hero__tag">
-            Build your own OS from scratch — a friendly Rust kernel course. Learn concepts and Rust in
-            parallel.
+            Build your own OS from scratch. Clear lessons, real QEMU demos, Rust learned in parallel.
           </p>
           <div class="hero__cta">
             <a class="btn btn--primary" href="course/index.html">Start the course</a>
-            <a class="btn btn--ghost" href="course/setup/03-clone-run.html">Boot HolOS now</a>
+            <a class="btn btn--ghost" href="course/interrupts/04-try.html">Try the timer demo</a>
           </div>
         </div>
       </section>
 
       <section class="section reveal">
-        <p class="section__label">How it works</p>
-        <h2 class="section__title">Course first, code second</h2>
+        <p class="section__label">Learning path</p>
+        <h2 class="section__title">Four modules. One kernel.</h2>
         <p class="section__lead">
-          HolOS is an open-source educational kernel with a full learning path on this site — not just a
-          README dump.
+          Each module teaches one idea thoroughly — then shows the HolOS code that makes it real.
         </p>
-        <div class="panel-grid panel-grid--3">
+        <div class="panel-grid panel-grid--2">
           <a class="glass track-card" href="course/setup/index.html">
-            <p class="eyebrow">01 Setup</p>
-            <h3>Get tools working</h3>
-            <p>Rust nightly, QEMU, bootimage, clone, first <code>cargo run</code>.</p>
+            <p class="eyebrow">Setup</p>
+            <h3>Get HolOS running</h3>
+            <p>Rust nightly, QEMU, bootimage, clone, first successful boot.</p>
           </a>
           <a class="glass track-card" href="course/basics/index.html">
-            <p class="eyebrow">02 Basics</p>
+            <p class="eyebrow">Basics</p>
             <h3>Understand the kernel</h3>
-            <p>What a kernel is, boot, no_std, VGA — with HolOS as the example.</p>
+            <p>What a kernel is, boot flow, no_std Rust, and the VGA console.</p>
+          </a>
+          <a class="glass track-card" href="course/interrupts/index.html">
+            <p class="eyebrow">Interrupts</p>
+            <h3>React to the machine</h3>
+            <p>IDT, exceptions, PIC, live timer, keyboard activity.</p>
           </a>
           <a class="glass track-card" href="course/rust-parallel.html">
-            <p class="eyebrow">03 Parallel Rust</p>
+            <p class="eyebrow">Parallel Rust</p>
             <h3>Learn the language too</h3>
-            <p>Ownership → unsafe → allocators mapped to each OS phase.</p>
+            <p>Ownership → unsafe → allocators, timed with what you build.</p>
           </a>
         </div>
       </section>
 
       <section class="section reveal">
-        <p class="section__label">You are here</p>
-        <h2 class="section__title">Phases 0–1 are done in the repo</h2>
-        <p class="section__lead">
-          The public HolOS tree already boots <strong style="color: var(--text)">HolOS online</strong> in
-          QEMU. The course explains how — then takes you toward interrupts and beyond.
-        </p>
-        <ol class="phase-list">
-          <li class="glass">
-            <span class="num">00 ✓</span>
-            <div>
-              <strong>Brand &amp; course site</strong>
-              <span>You are reading it</span>
-            </div>
-          </li>
-          <li class="glass">
-            <span class="num">01 ✓</span>
-            <div>
-              <strong>Boot &amp; hello</strong>
-              <span>Explained in Setup + Basics</span>
-            </div>
-          </li>
-          <li class="glass">
-            <span class="num">02</span>
-            <div>
-              <strong>Interrupts next</strong>
-              <span>See the phase curriculum when you finish basics</span>
-            </div>
-          </li>
-        </ol>
-        <p style="margin-top: 1.25rem">
-          <a class="btn btn--ghost" href="course/phases.html">View full curriculum</a>
-          <a class="btn btn--ghost" href="docs/architecture.html" style="margin-left: 0.5rem">Architecture</a>
-        </p>
-      </section>
-
-      <section class="section reveal" id="quickstart">
         <p class="section__label">Quick start</p>
-        <h2 class="section__title">Already know the tools?</h2>
-        <p class="section__lead">Jump in. Prefer a guided path? Use Start the course above.</p>
+        <h2 class="section__title">Already comfortable with the tools?</h2>
+        <p class="section__lead">Jump straight to a running kernel. Prefer guidance? Start the course above.</p>
         <div class="glass">
           <pre class="code-block">git clone https://github.com/KawaiiSane/holos.git
 cd holos

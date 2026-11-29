@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html" aria-current="page">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html" aria-current="page">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,36 +39,37 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Basics 01</span></div>
+        <div class="lesson__meta"><span class="chip ">Basics</span></div>
         <h1>What is a kernel?</h1>
         <p class="lede">The thin layer between metal and programs — and what HolOS aims to teach.</p>
 
         <h2>Plain definition</h2>
-        <p>A <strong style="color:var(--text)">kernel</strong> is the core program of an operating system. It starts early after power-on, talks directly to hardware, and later provides services (syscalls) to normal programs.</p>
+        <p>A <strong style="color:var(--text)">kernel</strong> is the core program of an operating system. It starts early after power-on, talks directly to hardware, and later provides services to normal programs.</p>
         <h2>What HolOS is (and is not)</h2>
         <ul>
           <li><strong style="color:var(--text)">Is:</strong> a tiny educational kernel in Rust you can read end-to-end</li>
           <li><strong style="color:var(--text)">Is not:</strong> Linux, a GPU shader “kernel”, or a daily-driver OS</li>
         </ul>
-        <h2>Jobs of a kernel (roadmap preview)</h2>
+        <h2>Jobs you will grow into</h2>
         <ul>
           <li>Boot and early setup</li>
           <li>Handle interrupts and exceptions</li>
-          <li>Manage physical and virtual memory</li>
-          <li>Schedule tasks / processes</li>
+          <li>Manage memory</li>
+          <li>Schedule tasks</li>
           <li>Expose syscalls to userspace</li>
         </ul>
-        <div class="callout callout--tip">
-          <strong>Mental model</strong>
-          <p>Apps ask the kernel; the kernel asks the hardware. HolOS grows those layers one phase at a time.</p>
-        </div>
 
         <div class="lesson-nav">
           <a href="../../course/basics/index.html"><span>Previous</span><strong>Basics overview</strong></a>

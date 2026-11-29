@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,14 +39,19 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Setup 01</span><span class="chip ">Done when rustup show works</span></div>
+        <div class="lesson__meta"><span class="chip ">Setup</span></div>
         <h1>Install Rust nightly</h1>
         <p class="lede">Get nightly Rust plus rust-src and llvm-tools so HolOS can build its custom target.</p>
 
@@ -55,8 +60,8 @@
         <h2>Install</h2>
         <ol class="steps">
           <li>Install rustup from <a href="https://rustup.rs/" rel="noopener">rustup.rs</a> if you do not have it.</li>
-          <li>Enter the HolOS repo — rustup will pick the toolchain file automatically.</li>
-          <li>Ensure components exist: <code>rustup component add rust-src llvm-tools-preview</code></li>
+          <li>Enter the HolOS repo — rustup picks the toolchain file automatically.</li>
+          <li>Add components: <code>rustup component add rust-src llvm-tools-preview</code></li>
         </ol>
         <div class="glass"><pre class="code-block">curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 cd holos
@@ -65,17 +70,13 @@ rustup component add rust-src llvm-tools-preview</pre></div>
         <h2>Rust ideas you practice here</h2>
         <ul>
           <li>Cargo workspaces and crates</li>
-          <li>Toolchains vs targets</li>
+          <li>Toolchains versus targets</li>
           <li>Reading a <code>Cargo.toml</code></li>
         </ul>
-        <div class="callout callout--warn">
-          <strong>Common snag</strong>
-          <p>If builds fail with missing <code>core</code> for the custom target, you forgot <code>rust-src</code> or <code>build-std</code> (HolOS enables this in <code>.cargo/config.toml</code>).</p>
-        </div>
 
         <div class="lesson-nav">
           <a href="../../course/setup/index.html"><span>Previous</span><strong>Setup overview</strong></a>
-          <a class="next" href="../../course/setup/02-qemu.html"><span>Next</span><strong>QEMU &amp; bootimage</strong></a>
+          <a class="next" href="../../course/setup/02-qemu.html"><span>Next</span><strong>QEMU & bootimage</strong></a>
         </div>
       </article>
     </div>

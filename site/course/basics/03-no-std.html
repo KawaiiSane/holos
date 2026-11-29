@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html" aria-current="page">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html" aria-current="page">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,36 +39,31 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html" aria-current="page">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Basics 03</span><span class="chip chip--next">Rust parallel</span></div>
+        <div class="lesson__meta"><span class="chip ">Basics</span><span class="chip chip--next">Rust</span></div>
         <h1>Freestanding / no_std Rust</h1>
         <p class="lede">Why kernels cannot use the normal standard library, and how HolOS enters at _start.</p>
 
         <h2>What no_std means</h2>
-        <p>Normal Rust programs link the standard library (<code>std</code>), which assumes an OS (files, threads, heap allocator). A kernel <em>is</em> the OS — so HolOS uses <code>#![no_std]</code> and only <code>core</code>.</p>
+        <p>Normal Rust links <code>std</code>, which assumes an OS. A kernel <em>is</em> the OS — HolOS uses <code>#![no_std]</code> and only <code>core</code>.</p>
         <h2>What no_main means</h2>
-        <p><code>#![no_main]</code> skips the normal Rust runtime entry. We export <code>_start</code> ourselves for the bootloader to call.</p>
+        <p>We export <code>_start</code> ourselves for the bootloader to call.</p>
         <div class="glass"><pre class="code-block">#![no_std]
 #![no_main]
 
 #[no_mangle]
-pub extern "C" fn _start() -> ! {
-    // never returns
-}</pre></div>
-        <h2>Panic handler</h2>
-        <p>Without <code>std</code>, you must define what happens on panic. HolOS writes a short VGA message and halts.</p>
-        <h2>Rust ideas</h2>
-        <ul>
-          <li>Ownership still applies in <code>no_std</code></li>
-          <li><code>core::fmt</code> exists, but printing needs a backend you write</li>
-          <li><code>unsafe</code> appears when touching raw hardware addresses</li>
-        </ul>
+pub extern "C" fn _start() -> ! { /* ... */ }</pre></div>
 
         <div class="lesson-nav">
           <a href="../../course/basics/02-boot.html"><span>Previous</span><strong>Boot process</strong></a>

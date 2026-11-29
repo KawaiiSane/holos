@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Phase curriculum — HolOS Course</title>
-    <meta name="description" content="The long-term HolOS roadmap as a course outline — what to build next and why." />
+    <title>What you'll build next — HolOS Course</title>
+    <meta name="description" content="The HolOS journey as learner-facing milestones — from first boot to a stretch holographic desktop." />
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../course/index.html" aria-current="page">Course</a></li><li><a href="../course/setup/index.html">Setup</a></li><li><a href="../course/basics/index.html">Basics</a></li><li><a href="../course/interrupts/index.html">Interrupts</a></li><li><a href="../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,29 +39,33 @@
           <a href="../course/basics/02-boot.html">Boot process</a>
           <a href="../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../course/basics/04-vga.html">VGA console</a>
-          <a href="../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../course/phases.html" aria-current="page">Phase curriculum</a>
+          <a href="../course/curriculum.html" aria-current="page">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Module D</span></div>
-        <h1>Phase curriculum</h1>
-        <p class="lede">The long-term HolOS roadmap as a course outline — what to build next and why.</p>
+        <div class="lesson__meta"><span class="chip ">Curriculum</span></div>
+        <h1>What you'll build next</h1>
+        <p class="lede">The HolOS journey as learner-facing milestones — from first boot to a stretch holographic desktop.</p>
 
-        <p class="lede" style="margin-top:-0.5rem">Each phase is a vertical slice with a demo. Checkmarks mean HolOS already shipped that milestone in the public repo.</p>
+        <p>These are product milestones — named for learners, not internal sprint numbers.</p>
         <ol class="phase-list">
-          <li class="glass"><span class="num">00 ✓</span><div><strong>Brand &amp; site</strong><span>Course site + open-source scaffold</span></div></li>
-          <li class="glass"><span class="num">01 ✓</span><div><strong>Boot &amp; hello</strong><span>QEMU shows HolOS online</span></div></li>
-          <li class="glass"><span class="num">02</span><div><strong>Interrupts</strong><span>IDT, timer tick, page fault handler — next</span></div></li>
-          <li class="glass"><span class="num">03</span><div><strong>Memory</strong><span>Frames, paging, kernel heap</span></div></li>
-          <li class="glass"><span class="num">04</span><div><strong>Tasks</strong><span>Context switch + scheduler</span></div></li>
-          <li class="glass"><span class="num">05</span><div><strong>Syscalls</strong><span>Tiny userspace init</span></div></li>
-          <li class="glass"><span class="num">06</span><div><strong>Polish</strong><span>v0.1 docs and contributor path</span></div></li>
-          <li class="glass"><span class="num">07+</span><div><strong>Holo desktop</strong><span>Framebuffer frosted UI (stretch)</span></div></li>
+          <li class="glass"><span class="num">01</span><div><strong>Course site &amp; repo</strong><span>You are reading the curriculum online.</span></div></li>
+          <li class="glass"><span class="num">02</span><div><strong>First boot</strong><span>QEMU shows HolOS online.</span></div></li>
+          <li class="glass"><span class="num">03</span><div><strong>Interrupts</strong><span>IDT, PIC, live timer — current module.</span></div></li>
+          <li class="glass"><span class="num">04</span><div><strong>Memory</strong><span>Physical frames, paging, kernel heap.</span></div></li>
+          <li class="glass"><span class="num">05</span><div><strong>Multitasking</strong><span>Context switch and a tiny scheduler.</span></div></li>
+          <li class="glass"><span class="num">06</span><div><strong>Userspace</strong><span>Syscalls and a minimal init program.</span></div></li>
+          <li class="glass"><span class="num">07</span><div><strong>Polish</strong><span>Docs, tags, contributor path.</span></div></li>
+          <li class="glass"><span class="num">08</span><div><strong>Holo desktop</strong><span>Optional framebuffer UI experiment.</span></div></li>
         </ol>
-        <p style="margin-top:1.25rem"><a class="btn btn--ghost" href="../docs/roadmap.html">Detailed roadmap notes</a></p>
 
         <div class="lesson-nav">
           <a href="../course/rust-parallel.html"><span>Previous</span><strong>Rust in parallel</strong></a>

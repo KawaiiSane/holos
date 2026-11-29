@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The PIC and hardware timer — HolOS Course</title>
+    <meta name="description" content="Remap the 8259 PIC, handle timer IRQs, and show a live seconds counter on VGA." />
+    <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../styles.css" />
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="nav">
+      <a class="nav__brand" href="../../index.html">
+        <img src="../../assets/logo.svg" width="32" height="32" alt="" />
+        HolOS
+      </a>
+      <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
+      <ul class="nav__links">
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html" aria-current="page">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+      </ul>
+    </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
+    <div class="course-shell">
+      <aside class="course-side glass" id="course-side">
+        <p class="course-side__title">Course</p>
+        <nav>
+          <a href="../../course/index.html">Overview</a>
+          <div class="group">Setup</div>
+          <a href="../../course/setup/01-rust.html">Install Rust</a>
+          <a href="../../course/setup/02-qemu.html">QEMU &amp; bootimage</a>
+          <a href="../../course/setup/03-clone-run.html">Clone &amp; first boot</a>
+          <a href="../../course/setup/04-layout.html">Project layout</a>
+          <div class="group">Kernel basics</div>
+          <a href="../../course/basics/01-what-is-kernel.html">What is a kernel?</a>
+          <a href="../../course/basics/02-boot.html">Boot process</a>
+          <a href="../../course/basics/03-no-std.html">no_std Rust</a>
+          <a href="../../course/basics/04-vga.html">VGA console</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html" aria-current="page">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
+          <div class="group">Learn in parallel</div>
+          <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
+        </nav>
+      </aside>
+      <article class="lesson">
+        <div class="lesson__meta"><span class="chip ">Interrupts</span></div>
+        <h1>The PIC and hardware timer</h1>
+        <p class="lede">Remap the 8259 PIC, handle timer IRQs, and show a live seconds counter on VGA.</p>
+
+        <h2>PIC 8259</h2>
+        <p>Classic PCs (and QEMU’s default) route device IRQs through two Programmable Interrupt Controllers. HolOS remaps them away from CPU exception vectors using the <code>pic8259</code> crate, then sends End-Of-Interrupt after each handler.</p>
+        <h2>The timer</h2>
+        <p>The PIT fires many times per second. HolOS increments a counter and refreshes the bottom VGA row about once per second so you can <em>see</em> time passing.</p>
+        <h2>Rust ideas here</h2>
+        <ul>
+          <li><code>unsafe</code> for MMIO and IDT load</li>
+          <li><code>static</code> + <code>Mutex</code> for shared tick state</li>
+          <li><code>lazy_static</code> for one-time table construction</li>
+        </ul>
+
+        <div class="lesson-nav">
+          <a href="../../course/interrupts/02-idt.html"><span>Previous</span><strong>IDT & exceptions</strong></a>
+          <a class="next" href="../../course/interrupts/04-try.html"><span>Next</span><strong>Try it in QEMU</strong></a>
+        </div>
+      </article>
+    </div>
+    <footer class="footer">
+      <span>HolOS Course — build your own OS · learn Rust in parallel</span>
+      <a href="https://os.phil-opp.com/" rel="noopener">Inspired by Phil Opp</a>
+    </footer>
+    <script src="../../app.js" defer></script>
+  </body>
+</html>

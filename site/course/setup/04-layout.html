@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Project layout — HolOS Course</title>
-    <meta name="description" content="Know where the kernel, site, target JSON, and docs live before you change code." />
+    <meta name="description" content="Know where the kernel, site, and docs live before you change code." />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,41 +39,39 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Setup 04</span></div>
+        <div class="lesson__meta"><span class="chip ">Setup</span></div>
         <h1>Project layout</h1>
-        <p class="lede">Know where the kernel, site, target JSON, and docs live before you change code.</p>
+        <p class="lede">Know where the kernel, site, and docs live before you change code.</p>
 
         <h2>Top-level map</h2>
         <div class="glass"><pre class="code-block">holos/
-  kernel/          # the OS kernel crate (holos_kernel)
-  site/            # this course website (GitHub Pages)
-  docs/            # architecture notes in markdown
+  kernel/     # the OS (holos_kernel)
+  site/       # this course website
+  docs/       # architecture notes
   x86_64-holos.json
-  .cargo/config.toml
   ROADMAP.md
   LEARNING.md</pre></div>
-        <h2>Kernel crate</h2>
+        <h2>Inside the kernel crate</h2>
         <ul>
-          <li><code>kernel/src/main.rs</code> — <code>_start</code> entry + panic handler</li>
-          <li><code>kernel/src/lib.rs</code> — shared modules</li>
-          <li><code>kernel/src/vga.rs</code> — write characters to text-mode VGA</li>
+          <li><code>main.rs</code> — entry point after the bootloader</li>
+          <li><code>vga.rs</code> / <code>serial.rs</code> — early output</li>
+          <li><code>gdt.rs</code> / <code>interrupts.rs</code> — CPU tables and handlers</li>
         </ul>
-        <h2>Why a custom target JSON?</h2>
-        <p><code>x86_64-holos.json</code> tells rustc: no OS, abort on panic, soft-float, no red zone — rules that match bare-metal x86_64 (same idea as Phil Opp’s blog OS target).</p>
-        <div class="callout callout--tip">
-          <strong>Explore tip</strong>
-          <p>Open <code>kernel/src/main.rs</code> and <code>vga.rs</code> side by side while you read the Kernel basics lessons.</p>
-        </div>
 
         <div class="lesson-nav">
-          <a href="../../course/setup/03-clone-run.html"><span>Previous</span><strong>Clone &amp; first boot</strong></a>
+          <a href="../../course/setup/03-clone-run.html"><span>Previous</span><strong>Clone & first boot</strong></a>
           <a class="next" href="../../course/basics/index.html"><span>Next</span><strong>Kernel basics</strong></a>
         </div>
       </article>

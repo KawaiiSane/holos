@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Phase 1 recap — HolOS Course</title>
-    <meta name="description" content="Connect the tools and concepts: cargo run → bootimage → QEMU → VGA banner." />
+    <title>Try it in QEMU — HolOS Course</title>
+    <meta name="description" content="Run HolOS and verify breakpoints, the timer line, and keyboard activity." />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html" aria-current="page">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html" aria-current="page">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,40 +39,44 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html" aria-current="page">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html" aria-current="page">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Basics 05</span><span class="chip chip--done">Complete</span></div>
-        <h1>Phase 1 recap</h1>
-        <p class="lede">Connect the tools and concepts: cargo run → bootimage → QEMU → VGA banner.</p>
+        <div class="lesson__meta"><span class="chip ">Interrupts</span><span class="chip chip--done">Hands-on</span></div>
+        <h1>Try it in QEMU</h1>
+        <p class="lede">Run HolOS and verify breakpoints, the timer line, and keyboard activity.</p>
 
-        <h2>What you achieved in Phase 1</h2>
+        <h2>Run it</h2>
+        <div class="glass"><pre class="code-block">cargo run -p holos_kernel</pre></div>
+        <h2>What good looks like</h2>
         <ul>
-          <li>Custom target <code>x86_64-holos.json</code></li>
-          <li>Bootloader 0.9 + bootimage runner</li>
-          <li><code>_start</code> prints <strong style="color:var(--text)">HolOS online</strong></li>
-          <li>Documented, reproducible <code>cargo run</code></li>
+          <li>Banner + “cpu interrupts enabled”</li>
+          <li>Still running after the intentional breakpoint</li>
+          <li>Bottom line: <code>timer online | seconds=…</code></li>
+          <li>Pressing keys prints dots (scancodes also go to serial)</li>
         </ul>
-        <h2>Trace one boot in your head</h2>
-        <ol class="steps">
-          <li><code>cargo run</code> builds <code>holos_kernel</code></li>
-          <li><code>bootimage</code> links bootloader + kernel ELF</li>
-          <li>QEMU loads the raw disk image</li>
-          <li>Bootloader jumps to <code>_start</code></li>
-          <li><code>vga::write_str(BANNER)</code> paints the screen</li>
-          <li><code>hlt</code> loop waits for interrupts (none yet — Phase 2)</li>
-        </ol>
         <div class="callout callout--tip">
-          <strong>Check yourself</strong>
-          <p>Can you explain why the kernel cannot use <code>println!</code> from std? If yes, you are ready for interrupts.</p>
+          <strong>Serial</strong>
+          <p><code>cargo run -p holos_kernel -- -serial stdio</code> mirrors logs to your terminal.</p>
         </div>
+        <h2>Check yourself</h2>
+        <ul>
+          <li>Why must the timer handler notify the PIC?</li>
+          <li>Why does double fault need a separate stack?</li>
+          <li>What Rust feature enables <code>extern "x86-interrupt"</code>?</li>
+        </ul>
 
         <div class="lesson-nav">
-          <a href="../../course/basics/04-vga.html"><span>Previous</span><strong>VGA console</strong></a>
+          <a href="../../course/interrupts/03-timer.html"><span>Previous</span><strong>PIC & the timer</strong></a>
           <a class="next" href="../../course/rust-parallel.html"><span>Next</span><strong>Rust in parallel</strong></a>
         </div>
       </article>

@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Clone and first boot — HolOS Course</title>
-    <meta name="description" content="Clone the HolOS repo and run the kernel until you see the banner." />
+    <meta name="description" content="Clone the HolOS repo and run the kernel until you see the banner and timer." />
     <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,7 +21,7 @@
       </a>
       <button class="nav__toggle" type="button" aria-label="Open menu"><span></span></button>
       <ul class="nav__links">
-        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
+        <li><a href="../../course/index.html">Course</a></li><li><a href="../../course/setup/index.html" aria-current="page">Setup</a></li><li><a href="../../course/basics/index.html">Basics</a></li><li><a href="../../course/interrupts/index.html">Interrupts</a></li><li><a href="../../docs/roadmap.html">Roadmap</a></li><li><a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a></li>
       </ul>
     </header>    <button class="side-toggle btn btn--ghost" type="button" data-side-toggle>Course menu</button>
     <div class="course-shell">
@@ -39,43 +39,40 @@
           <a href="../../course/basics/02-boot.html">Boot process</a>
           <a href="../../course/basics/03-no-std.html">no_std Rust</a>
           <a href="../../course/basics/04-vga.html">VGA console</a>
-          <a href="../../course/basics/05-phase1-recap.html">Phase 1 recap</a>
+          <a href="../../course/basics/05-first-boot.html">Your first boot</a>
+          <div class="group">Interrupts</div>
+          <a href="../../course/interrupts/01-why.html">Why interrupts matter</a>
+          <a href="../../course/interrupts/02-idt.html">IDT &amp; exceptions</a>
+          <a href="../../course/interrupts/03-timer.html">PIC &amp; the timer</a>
+          <a href="../../course/interrupts/04-try.html">Try it in QEMU</a>
           <div class="group">Learn in parallel</div>
           <a href="../../course/rust-parallel.html">Rust + HolOS path</a>
-          <a href="../../course/phases.html">Phase curriculum</a>
+          <a href="../../course/curriculum.html">What you'll build next</a>
         </nav>
       </aside>
       <article class="lesson">
-        <div class="lesson__meta"><span class="chip ">Setup 03</span><span class="chip chip--done">Milestone</span></div>
+        <div class="lesson__meta"><span class="chip ">Setup</span><span class="chip chip--next">Hands-on</span></div>
         <h1>Clone and first boot</h1>
-        <p class="lede">Clone the HolOS repo and run the kernel until you see the banner.</p>
+        <p class="lede">Clone the HolOS repo and run the kernel until you see the banner and timer.</p>
 
         <h2>Clone</h2>
         <div class="glass"><pre class="code-block">git clone https://github.com/KawaiiSane/holos.git
 cd holos</pre></div>
         <h2>First boot</h2>
         <ol class="steps">
-          <li>Install Setup prerequisites (Rust + QEMU + bootimage).</li>
+          <li>Finish the Setup lessons above.</li>
           <li>Run <code>cargo run -p holos_kernel</code></li>
-          <li>Wait for the first bootloader compile (can take a minute).</li>
-          <li>Look for cyan text: <strong style="color:var(--text)">HolOS online</strong></li>
+          <li>Wait for the first bootloader compile.</li>
+          <li>Confirm cyan text and a timer status line at the bottom.</li>
         </ol>
-        <div class="glass"><pre class="code-block">cargo run -p holos_kernel
-# build only:
-cargo build -p holos_kernel</pre></div>
+        <div class="glass"><pre class="code-block">cargo run -p holos_kernel</pre></div>
         <div class="callout callout--tip">
-          <strong>No window?</strong>
-          <p>On servers you can pass QEMU flags after <code>--</code>, e.g. <code>cargo run -p holos_kernel -- -display none</code>. For learning, keep the graphical window.</p>
+          <strong>Serial tip</strong>
+          <p>For logs in the terminal: <code>cargo run -p holos_kernel -- -serial stdio</code></p>
         </div>
-        <h2>Success checklist</h2>
-        <ul>
-          <li>QEMU window opens</li>
-          <li>Black screen with cyan <code>HolOS online</code></li>
-          <li>Machine sits in a halt loop (that is expected)</li>
-        </ul>
 
         <div class="lesson-nav">
-          <a href="../../course/setup/02-qemu.html"><span>Previous</span><strong>QEMU &amp; bootimage</strong></a>
+          <a href="../../course/setup/02-qemu.html"><span>Previous</span><strong>QEMU & bootimage</strong></a>
           <a class="next" href="../../course/setup/04-layout.html"><span>Next</span><strong>Project layout</strong></a>
         </div>
       </article>

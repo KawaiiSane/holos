@@ -2,28 +2,34 @@
 #![no_main]
 
 use core::panic::PanicInfo;
-use holos_kernel::{vga, BANNER};
+use holos_kernel::{hlt_loop, println, serial_println, BANNER};
 
-/// Bootloader / freestanding entry point.
-///
-/// Linked as `_start` so a Phase 1 bootloader can jump here after long mode setup.
+/// Bootloader entry — long mode is already set up.
 #[no_mangle]
 pub extern "C" fn _start() -> ! {
-    vga::write_str(BANNER);
-    halt()
+    holos_kernel::vga::WRITER.lock().clear();
+
+    holos_kernel::init();
+
+    println!("{BANNER}");
+    println!("cpu interrupts enabled");
+    println!("watch the bottom line for the timer");
+    println!("press keys to see activity dots");
+    serial_println!("{BANNER}");
+    serial_println!("serial console ready");
+
+    // Prove the breakpoint exception path is wired (non-fatal).
+    x86_64::instructions::interrupts::int3();
+
+    println!("still running after breakpoint");
+    serial_println!("still running after breakpoint");
+
+    hlt_loop()
 }
 
 #[panic_handler]
-fn panic(_info: &PanicInfo) -> ! {
-    vga::write_str("HolOS panic");
-    halt()
-}
-
-fn halt() -> ! {
-    loop {
-        // SAFETY: `hlt` waits for the next interrupt; fine in a bare loop.
-        unsafe {
-            core::arch::asm!("hlt", options(nomem, nostack, preserves_flags));
-        }
-    }
+fn panic(info: &PanicInfo) -> ! {
+    println!("HolOS panic: {info}");
+    serial_println!("HolOS panic: {info}");
+    hlt_loop()
 }

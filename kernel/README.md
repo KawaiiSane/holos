@@ -8,46 +8,31 @@ Freestanding Rust kernel for **HolOS** (`#![no_std]`, `#![no_main]`).
 rustup toolchain install nightly
 rustup component add rust-src llvm-tools-preview
 cargo install bootimage
-# also: qemu-system-x86_64
+# qemu-system-x86_64 on PATH
 ```
 
-## Build
-
-From the repository root (custom target [`x86_64-holos.json`](../x86_64-holos.json) is the workspace default):
-
-```bash
-cargo build -p holos_kernel
-```
-
-## Run in QEMU
+## Run
 
 ```bash
 cargo run -p holos_kernel
+# optional serial logs:
+cargo run -p holos_kernel -- -serial stdio
 ```
 
-Uses the `bootimage` runner from [`.cargo/config.toml`](../.cargo/config.toml). You should see **HolOS online** in cyan VGA text.
-
-Or build the disk image explicitly:
-
-```bash
-cargo bootimage -p holos_kernel
-qemu-system-x86_64 -drive format=raw,file=target/x86_64-holos/debug/bootimage-holos_kernel.bin
-```
-
-## What works (Phase 1)
-
-- `bootloader` 0.9 + `bootimage` (Phil Opp second-edition path)
-- Panic handler
-- `_start` writes **HolOS online** via VGA text mode (`0xb8000`)
-- Library module `vga`
+You should see the HolOS banner, a handled breakpoint, and a bottom VGA line that updates with the timer. Keys print dots.
 
 ## Layout
 
 ```text
 src/
-  main.rs    # entry + panic
-  lib.rs     # crate root
-  vga.rs     # VGA text buffer
+  main.rs         # _start, panic
+  lib.rs          # init + modules
+  vga.rs          # text console + print!
+  serial.rs       # COM1 + serial_print!
+  gdt.rs          # GDT + TSS (double-fault stack)
+  interrupts.rs   # IDT, PIC, timer, keyboard
 ```
 
-Next (Phase 2): interrupts / IDT / timer — see repo `ROADMAP.md`.
+## Learn the concepts
+
+Course lessons (no jargon dump): `site/course/` — especially **Setup**, **Basics**, and **Interrupts**.

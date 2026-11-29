@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Roadmap — HolOS</title>
+    <title>What’s next — HolOS</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,77 +25,70 @@
       <ul class="nav__links">
         <li><a href="../course/index.html">Course</a></li>
         <li><a href="../course/setup/index.html">Setup</a></li>
-        <li><a href="../course/basics/index.html">Basics</a></li>
-        <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+        <li><a href="../course/interrupts/index.html">Interrupts</a></li>
+        <li><a href="roadmap.html" aria-current="page">What’s next</a></li>
         <li>
           <a class="btn btn--ghost" href="https://github.com/KawaiiSane/holos" rel="noopener">GitHub</a>
         </li>
       </ul>
     </header>
     <header class="page-hero">
-      <p class="section__label">Long-term</p>
-      <h1>Project roadmap</h1>
+      <p class="section__label">Curriculum</p>
+      <h1>What you’ll build</h1>
       <p class="section__lead">
-        Engineering milestones for the HolOS kernel. For lessons, use the
-        <a href="../course/phases.html">phase curriculum</a>.
+        Learner-facing milestones. For lessons, open the
+        <a href="../course/curriculum.html">course curriculum</a>.
       </p>
     </header>
     <div class="section" style="padding-top: 0">
       <ol class="phase-list">
         <li class="glass reveal">
-          <span class="num">00 ✓</span>
+          <span class="num">01</span>
           <div>
-            <strong>Brand, repo, course site, CI</strong>
-            <span>Glass course site live; freestanding crate.</span>
-          </div>
-        </li>
-        <li class="glass reveal">
-          <span class="num">01 ✓</span>
-          <div>
-            <strong>Freestanding boot</strong>
-            <span>QEMU shows HolOS online via cargo run.</span>
+            <strong>Course site &amp; repo</strong>
+            <span>Friendly online lessons + open source tree.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">02</span>
           <div>
-            <strong>Interrupts (next)</strong>
-            <span>Timer tick + handled page fault.</span>
+            <strong>First boot</strong>
+            <span>QEMU shows HolOS online.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">03</span>
           <div>
-            <strong>Memory</strong>
-            <span>PMM, paging, heap.</span>
+            <strong>Interrupts</strong>
+            <span>IDT, PIC, live timer — available in the Interrupts module.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">04</span>
           <div>
-            <strong>Tasks</strong>
-            <span>Two tasks alternate on the scheduler.</span>
+            <strong>Memory</strong>
+            <span>Frames, paging, kernel heap.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">05</span>
           <div>
-            <strong>Userspace + syscalls</strong>
-            <span>Tiny init prints via syscall.</span>
+            <strong>Multitasking</strong>
+            <span>Context switch and a tiny scheduler.</span>
           </div>
         </li>
         <li class="glass reveal">
           <span class="num">06</span>
           <div>
-            <strong>Open-source polish</strong>
-            <span>v0.1 release notes, contributor path.</span>
+            <strong>Userspace</strong>
+            <span>Syscalls and a minimal init program.</span>
           </div>
         </li>
         <li class="glass reveal">
-          <span class="num">07+</span>
+          <span class="num">07</span>
           <div>
-            <strong>Holo desktop (stretch)</strong>
-            <span>Framebuffer frosted panels — experimental.</span>
+            <strong>Holo desktop</strong>
+            <span>Optional framebuffer UI experiment.</span>
           </div>
         </li>
       </ol>
